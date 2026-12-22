@@ -40,8 +40,14 @@ body {
   line-height: 1.55;
 }
 
-/* Drag strip where the traffic lights live. */
+/* Drag strip where the traffic lights live. macOS only: Windows keeps its
+   native frame and this strip is not needed. */
 .titlebar {
+  display: none;
+}
+
+.platform-darwin .titlebar {
+  display: block;
   position: fixed;
   inset: 0 0 auto 0;
   height: 52px;

@@ -96,11 +96,11 @@ A packaged macOS app is a directory ending in `.app` that Finder displays as a
 single icon. Its contents are an ordinary bundle:
 
 ```
-Electron macOS Guide.app/
+Electron Desktop Guide.app/
   Contents/
     Info.plist                 # bundle id, version, permissions usage strings
     MacOS/
-      Electron macOS Guide     # native launcher binary
+      Electron Desktop Guide     # native launcher binary
     Frameworks/
       Electron Framework.framework/   # Chromium + Node + V8
       ...

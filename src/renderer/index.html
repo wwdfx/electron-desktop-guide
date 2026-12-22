@@ -7,14 +7,14 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Electron macOS Guide</title>
+    <title>Electron Desktop Guide</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="titlebar"></div>
     <main class="app">
       <header class="hero">
-        <p class="eyebrow">Electron on macOS · runnable tour</p>
+        <p class="eyebrow">Electron on macOS &amp; Windows · runnable tour</p>
         <h1>One app, three processes.</h1>
         <p class="lede">
           This window is a Chromium page. The buttons below cross into Node.js in the main
@@ -70,7 +70,7 @@
         </article>
 
         <article class="card">
-          <h2>Try the macOS integrations</h2>
+          <h2>Try the native integrations</h2>
           <div class="actions">
             <button id="btn-file">Open a file dialog</button>
             <button id="btn-theme">Toggle native theme</button>
@@ -85,8 +85,9 @@
         <article class="card">
           <h2>Keychain round-trip</h2>
           <p>
-            <code>safeStorage.encryptStringAsync()</code> stores the key in the macOS Keychain. The
-            encrypted bytes are written to <code>userData/secret.bin</code>.
+            <code>safeStorage.encryptStringAsync()</code> stores the key in the OS keychain
+            (macOS Keychain / Windows DPAPI). The encrypted bytes are written to
+            <code>userData/secret.bin</code>.
           </p>
           <div class="secret-row">
             <input id="secret-input" type="password" placeholder="A secret to encrypt" autocomplete="off" />
@@ -97,13 +98,14 @@
         </article>
 
         <article class="card">
-          <h2>macOS behaviours to notice</h2>
+          <h2>Platform behaviours to notice</h2>
           <ul class="checklist">
-            <li>Close the window with <kbd>⌘W</kbd> — the app stays in the Dock. Click the Dock icon to get a window back.</li>
-            <li>The app menu (top-left, named after the app) is built from <code>role</code> entries.</li>
-            <li>The traffic lights sit inside our own title bar (<code>titleBarStyle: 'hiddenInset'</code>).</li>
-            <li>Right-click the Dock icon for a custom Dock menu.</li>
-            <li>Quit with <kbd>⌘Q</kbd> — on macOS that is different from closing the last window.</li>
+            <li><strong>macOS:</strong> close the window with <kbd>⌘W</kbd> — the app stays in the Dock. Click the Dock icon to get a window back.</li>
+            <li><strong>macOS:</strong> the app menu (top-left, named after the app) is built from <code>role</code> entries; <kbd>⌘Q</kbd> quits.</li>
+            <li><strong>macOS:</strong> the traffic lights sit inside our own title bar (<code>titleBarStyle: 'hiddenInset'</code>); right-click the Dock icon for a custom menu.</li>
+            <li><strong>Windows:</strong> closing the last window quits the app, and the standard window frame stays (the title bar is macOS-only).</li>
+            <li><strong>Windows:</strong> notifications need <code>app.setAppUserModelId</code>; the Dock badge button is disabled there.</li>
+            <li>Both: menus, dialogs, notifications, keychain encryption and packaging work from the same code.</li>
           </ul>
         </article>
       </section>

@@ -27,6 +27,7 @@ async function loadInfo() {
     dd.textContent = value;
     dl.append(dt, dd);
   }
+  document.documentElement.classList.add(`platform-${info.platform}`);
   document.documentElement.dataset.theme = info.dark ? 'dark' : 'light';
   $('btn-theme').textContent = info.dark ? 'Switch to light theme' : 'Switch to dark theme';
   if (!info.isMac) {

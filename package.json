@@ -1,7 +1,7 @@
 {
-  "name": "electron-macos-guide",
+  "name": "electron-desktop-guide",
   "version": "1.0.0",
-  "description": "A small, runnable Electron app that explains how Electron apps work and are packaged on macOS.",
+  "description": "A small, runnable cross-platform Electron app (macOS and Windows) that explains how Electron apps work and are packaged.",
   "main": "src/main/main.js",
   "author": "wwdfx",
   "license": "MIT",
@@ -10,15 +10,16 @@
     "start": "electron .",
     "dist:mac": "electron-builder --mac",
     "dist:mac:arm64": "electron-builder --mac --arm64",
-    "dist:mac:universal": "electron-builder --mac --universal"
+    "dist:mac:universal": "electron-builder --mac --universal",
+    "dist:win": "electron-builder --win"
   },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "dev.wwdfx.electronmacosguide",
-    "productName": "Electron macOS Guide",
+    "appId": "dev.wwdfx.electrondesktopguide",
+    "productName": "Electron Desktop Guide",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -42,7 +43,16 @@
       }
     },
     "dmg": {
-      "title": "Electron macOS Guide"
+      "title": "Electron Desktop Guide"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     }
   }
 }

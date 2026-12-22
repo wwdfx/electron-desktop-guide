@@ -14,6 +14,15 @@ const path = require('node:path');
 const { buildMenu } = require('./menu');
 
 const isMac = process.platform === 'darwin';
+const APP_ID = 'dev.wwdfx.electrondesktopguide';
+
+// Keep the in-app name (menu bar, dialogs, notifications) the same in dev and
+// packaged builds. In a packaged build productName usually does this already.
+app.setName('Electron Desktop Guide');
+
+// Windows needs an explicit AppUserModelID for notifications and taskbar
+// grouping to work reliably, especially for unpackaged/dev runs.
+if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
 
 // ---------------------------------------------------------------------------
 // Window
@@ -65,10 +74,10 @@ app.whenReady().then(() => {
   if (isMac) {
     // About panel contents shown from the app menu's "About ..." item.
     app.setAboutPanelOptions({
-      applicationName: 'Electron macOS Guide',
+      applicationName: 'Electron Desktop Guide',
       applicationVersion: app.getVersion(),
       version: `Electron ${process.versions.electron}`,
-      credits: 'A tiny tour of Electron on macOS',
+      credits: 'A tiny tour of Electron on macOS and Windows',
       copyright: 'MIT licensed'
     });
 
@@ -168,7 +177,7 @@ ipcMain.handle('keychain:read', async () => {
 ipcMain.handle('notify:show', (_event, body) => {
   if (!Notification.isSupported()) return { ok: false, error: 'Notifications are not supported.' };
   const note = new Notification({
-    title: 'Electron macOS Guide',
+    title: 'Electron Desktop Guide',
     body: typeof body === 'string' && body ? body : 'Hello from the main process'
   });
   note.show();
