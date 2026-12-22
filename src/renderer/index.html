@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electron macOS Guide</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="titlebar"></div>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Electron on macOS · runnable tour</p>
+        <h1>One app, three processes.</h1>
+        <p class="lede">
+          This window is a Chromium page. The buttons below cross into Node.js in the main
+          process through a narrow preload bridge — the same architecture every Electron app
+          uses.
+        </p>
+      </header>
+
+      <section class="processes" aria-label="Process model">
+        <article class="card">
+          <span class="tag">Main process</span>
+          <h2>Node.js + Electron API</h2>
+          <p>
+            Owns windows, menus, the Dock, dialogs, the filesystem and the keychain. There is
+            one main process per app.
+          </p>
+          <ul>
+            <li><code>src/main/main.js</code></li>
+            <li><code>src/main/menu.js</code></li>
+          </ul>
+        </article>
+        <div class="arrow" aria-hidden="true">IPC</div>
+        <article class="card">
+          <span class="tag">Preload</span>
+          <h2>The narrow bridge</h2>
+          <p>
+            Runs before the page, isolated from it. Exposes only named functions via
+            <code>contextBridge</code>.
+          </p>
+          <ul>
+            <li><code>src/preload/preload.js</code></li>
+          </ul>
+        </article>
+        <div class="arrow" aria-hidden="true">window.electronGuide</div>
+        <article class="card">
+          <span class="tag">Renderer</span>
+          <h2>Chromium page</h2>
+          <p>
+            HTML, CSS and JavaScript with no Node access. Everything privileged is an
+            <code>ipcRenderer.invoke</code> away.
+          </p>
+          <ul>
+            <li><code>src/renderer/index.html</code></li>
+            <li><code>src/renderer/renderer.js</code></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>This build</h2>
+          <dl id="info" class="facts"></dl>
+        </article>
+
+        <article class="card">
+          <h2>Try the macOS integrations</h2>
+          <div class="actions">
+            <button id="btn-file">Open a file dialog</button>
+            <button id="btn-theme">Toggle native theme</button>
+            <button id="btn-notify">Send a notification</button>
+            <button id="btn-badge">Set Dock badge “3”</button>
+            <button id="btn-userdata">Show data folder</button>
+            <button id="btn-quit" class="danger">Quit the app</button>
+          </div>
+          <p id="action-result" class="result" role="status">Ready.</p>
+        </article>
+
+        <article class="card">
+          <h2>Keychain round-trip</h2>
+          <p>
+            <code>safeStorage.encryptStringAsync()</code> stores the key in the macOS Keychain. The
+            encrypted bytes are written to <code>userData/secret.bin</code>.
+          </p>
+          <div class="secret-row">
+            <input id="secret-input" type="password" placeholder="A secret to encrypt" autocomplete="off" />
+            <button id="btn-save">Save</button>
+            <button id="btn-read">Read back</button>
+          </div>
+          <p id="secret-result" class="result" role="status">Nothing saved in this session yet.</p>
+        </article>
+
+        <article class="card">
+          <h2>macOS behaviours to notice</h2>
+          <ul class="checklist">
+            <li>Close the window with <kbd>⌘W</kbd> — the app stays in the Dock. Click the Dock icon to get a window back.</li>
+            <li>The app menu (top-left, named after the app) is built from <code>role</code> entries.</li>
+            <li>The traffic lights sit inside our own title bar (<code>titleBarStyle: 'hiddenInset'</code>).</li>
+            <li>Right-click the Dock icon for a custom Dock menu.</li>
+            <li>Quit with <kbd>⌘Q</kbd> — on macOS that is different from closing the last window.</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer>
+        Read <code>README.md</code> and <code>docs/</code> for the full walkthrough, including
+        packaging, signing and notarisation.
+      </footer>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
