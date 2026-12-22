@@ -1,0 +1,22 @@
+{
+  "name": "electron-desktop-guide-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor wrapper that runs the Electron guide renderer on iOS and Android.",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.mjs",
+    "add:ios": "npm run copy:web && cap add ios",
+    "add:android": "npm run copy:web && cap add android",
+    "sync": "npm run copy:web && cap sync",
+    "open:ios": "npm run sync && cap open ios",
+    "open:android": "npm run sync && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

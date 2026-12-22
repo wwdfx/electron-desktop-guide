@@ -21,11 +21,19 @@ read the files in this order:
 4. `docs/packaging-and-signing.md` — electron-builder, macOS signing +
    notarisation + Gatekeeper, Windows NSIS + Authenticode + SmartScreen,
    auto-update.
-5. The source:
+5. `docs/mobile.md` — iOS and Android. Electron is desktop-only; this explains
+   the Capacitor scaffold in `mobile/` that reuses `src/renderer`, and what
+   has to move to plugins/a backend.
+6. The source:
    - `src/main/main.js` — window creation, lifecycle, IPC handlers.
    - `src/main/menu.js` — application menu built from `role` entries.
    - `src/preload/preload.js` — the only bridge exposed to the page.
    - `src/renderer/index.html`, `styles.css`, `renderer.js` — the UI.
+   - `src/renderer/web-bridge.js` — browser/mobile fallback when
+     `window.electronGuide` does not exist (loaded by `index.html`; no-op in
+     Electron).
+   - `mobile/` — Capacitor wrapper (`capacitor.config.json`,
+     `scripts/copy-web.mjs`, README) for iOS and Android.
    - `package.json` — scripts and the `build` config for electron-builder.
 
 ## Run and check
@@ -35,6 +43,9 @@ npm install
 npm start                 # launches the Electron app
 npm run dist:mac          # macOS dmg + zip (run on macOS)
 npm run dist:win          # Windows NSIS installer (run on Windows)
+
+cd mobile && npm install  # optional: iOS/Android Capacitor shell
+npm run copy:web          # copies src/renderer into mobile/www
 ```
 
 There is no test suite or linter. To verify a change, start the app and
@@ -90,3 +101,8 @@ encrypt/decrypt round-trip.
   in `docs/packaging-and-signing.md`.
 - **Answer "how do I ship this on macOS?"** → `npm run dist:mac`, then sign
   with a Developer ID and notarise/staple; details in the same doc.
+- **Answer "does this run on iPhone/Android?"** → No, Electron is desktop
+  only. Point to `docs/mobile.md` and the `mobile/` Capacitor scaffold, which
+  wraps the same renderer; explain that main-process logic must move to a
+  backend/plugins and the fallback bridge uses `localStorage`, not secure
+  storage.

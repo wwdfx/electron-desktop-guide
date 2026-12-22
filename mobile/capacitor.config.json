@@ -1,0 +1,6 @@
+{
+  "appId": "dev.wwdfx.electrondesktopguide",
+  "appName": "Electron Desktop Guide",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

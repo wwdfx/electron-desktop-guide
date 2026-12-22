@@ -69,6 +69,10 @@ is identical on macOS and Windows — only the OS integration details differ.
 - [`docs/packaging-and-signing.md`](docs/packaging-and-signing.md) — building
   for other machines: macOS signing/notarisation, Windows NSIS and Authenticode
   signing, Gatekeeper and SmartScreen, auto-update.
+- [`docs/mobile.md`](docs/mobile.md) — **iPhone/iPad (iOS) and Android**:
+  Electron does not run on mobile; how to reuse the renderer via the included
+  Capacitor scaffold (`mobile/`), what carries over, what must move to a
+  backend/plugins, and iOS/Android packaging rules.
 
 ## Building installers
 
@@ -99,9 +103,10 @@ See [`docs/packaging-and-signing.md`](docs/packaging-and-signing.md) for both.
 src/
   main/        main process: window, lifecycle, IPC handlers, menu
   preload/     contextBridge API exposed to the page
-  renderer/    HTML, CSS and JS for the Chromium page
+  renderer/    HTML, CSS and JS for the Chromium page (+ web-bridge.js fallback)
 docs/          written explanations
 build/         entitlements plist used when signing on macOS
+mobile/        Capacitor wrapper for iOS and Android (reuses src/renderer)
 ```
 
 ## License

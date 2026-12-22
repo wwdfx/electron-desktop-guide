@@ -7,6 +7,11 @@ dist/
 release/
 *.tsbuildinfo
 
+# Mobile (Capacitor) generated projects
+mobile/www/
+mobile/ios/
+mobile/android/
+
 # OS / editor
 .DS_Store
 .vscode/
